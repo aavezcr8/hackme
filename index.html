@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Sky - Ethical Hacking Lab</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Courier New', monospace;
+}
+
+:root{
+    --neon:#39ff14;
+    --dark:#0a1929;
+    --blue:#0984e3;
+    --purple:#9d00ff;
+}
+
+body{
+    background:radial-gradient(circle at top,#0f2a44,#020b16);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Matrix canvas */
+.matrix-code{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    opacity:.18;
+}
+
+/* Container */
+.container{
+    width:420px;
+    padding:35px;
+    background:rgba(3,12,25,.85);
+    backdrop-filter:blur(12px);
+    border-radius:12px;
+    border:1px solid rgba(57,255,20,.2);
+    box-shadow:0 0 35px rgba(57,255,20,.25);
+    animation:borderGlow 3s infinite alternate;
+}
+
+@keyframes borderGlow{
+    from{ box-shadow:0 0 15px rgba(57,255,20,.2); }
+    to{ box-shadow:0 0 35px rgba(57,255,20,.6); }
+}
+
+/* Logo */
+.logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.logo-icon{
+    font-size:48px;
+    color:var(--neon);
+    animation:pulse 2s infinite;
+}
+
+.logo h1{
+    font-size:30px;
+    margin-top:8px;
+    background:linear-gradient(45deg,var(--neon),var(--blue));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    font-size:13px;
+    color:#8aa0b8;
+    letter-spacing:1px;
+    margin-top:5px;
+}
+
+/* Form */
+table{
+    width:100%;
+}
+
+td{
+    padding:10px 5px;
+    color:#9fb2c7;
+}
+
+input[type=text],
+input[type=password]{
+    width:100%;
+    padding:12px;
+    background:rgba(15,35,60,.6);
+    border:1px solid rgba(57,255,20,.25);
+    border-radius:6px;
+    color:#fff;
+    transition:.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:var(--neon);
+    box-shadow:0 0 12px rgba(57,255,20,.6);
+}
+
+/* Button */
+input[type=submit]{
+    margin-top:10px;
+    padding:10px 20px;
+    background:linear-gradient(45deg,var(--blue),var(--purple));
+    border:none;
+    border-radius:6px;
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+input[type=submit]:hover{
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 0 20px rgba(57,255,20,.6);
+}
+
+/* Footer */
+.form-footer{
+    margin-top:20px;
+    text-align:center;
+    font-size:12px;
+    color:#ff6b6b;
+}
+
+/* Animations */
+@keyframes pulse{
+    0%{opacity:.6}
+    50%{opacity:1}
+    100%{opacity:.6}
+}
+</style>
+</head>
+
+<body>
+
+<canvas class="matrix-code" id="matrixCanvas"></canvas>
+
+<div class="container">
+    <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <h1>Tech Sky Lab</h1>
+        <p class="subtitle">Ethical Hacking & Cybersecurity</p>
+    </div>
+
+    <form>
+        <table>
+            <tr>
+                <td>Username</td>
+                <td><input type="text"></td>
+            </tr>
+            <tr>
+                <td>Password</td>
+                <td><input type="password"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="right">
+                    <input type="submit" value="LOGIN">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <div class="form-footer">
+        ⚠ Training & Educational Purpose Only
+    </div>
+</div>
+
+<script>
+const canvas=document.getElementById("matrixCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const font=14;
+const cols=canvas.width/font;
+const drops=Array(Math.floor(cols)).fill(1);
+
+function draw(){
+    ctx.fillStyle="rgba(10,25,41,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#39ff14";
+    ctx.font=font+"px monospace";
+    drops.forEach((y,i)=>{
+        const text=chars[Math.floor(Math.random()*chars.length)];
+        ctx.fillText(text,i*font,y*font);
+        drops[i]=y*font>canvas.height && Math.random()>0.95?0:y+1;
+    });
+}
+setInterval(draw,50);
+</script>
+
+</body>
+</html>
